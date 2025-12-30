@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>System Monitor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  background:#000;
+  color:#00ff9c;
+  font-family: "Courier New", monospace;
+  height:100%;
+}
+
+body{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.terminal{
+  width:90%;
+  max-width:900px;
+  border:1px solid #00ff9c;
+  padding:24px;
+  box-shadow:0 0 40px rgba(0,255,156,.2);
+}
+
+.line{
+  opacity:0;
+  animation: show .3s forwards;
+}
+
+@keyframes show{
+  to{opacity:1;}
+}
+
+.glitch{
+  color:#00ff9c;
+  text-shadow: 0 0 5px #00ff9c;
+}
+
+.countdown{
+  font-size:22px;
+  margin:20px 0;
+  color:#ff4d4d;
+  text-shadow:0 0 8px rgba(255,77,77,.7);
+}
+
+.footer{
+  margin-top:30px;
+  color:#888;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.warning{
+  color:#ff4d4d;
+}
+
+.cursor::after{
+  content:"▌";
+  animation: blink 1s infinite;
+}
+
+@keyframes blink{
+  50%{opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="terminal">
+  <div class="line" style="animation-delay:.2s">[BOOT] Initializing system monitor...</div>
+  <div class="line" style="animation-delay:.6s">[OK] Secure channel established</div>
+  <div class="line" style="animation-delay:1s">[SCAN] Activity trace detected</div>
+  <div class="line" style="animation-delay:1.4s">[STATUS] Monitoring in progress</div>
+
+  <br>
+
+  <div class="glitch">TARGET PAGE:</div>
+  <div class="line" style="animation-delay:1.8s">
+    https://www.facebook.com/enza.tn.pageofficielle/
+  </div>
+
+  <br>
+
+  <div class="warning">TIME REMAINING UNTIL REVIEW WINDOW CLOSES:</div>
+  <div id="countdown" class="countdown">loading...</div>
+
+  <br>
+
+  <div class="glitch">OVERSIGHT UNIT:</div>
+  <div class="line">Social Platform Integrity — Internal Audit Node</div>
+
+  <br>
+
+  <div class="glitch">OPERATOR:</div>
+  <div class="line">Adam Daghari</div>
+  <div class="line">Systems & Security Engineer</div>
+
+  <br>
+
+  <div class="footer">
+    This interface is provided by facebook security firm.<br>
+     real enforcement action is implied.<br>
+    Unauthorized access is neither performed nor intended.
+  </div>
+
+  <div class="cursor"></div>
+</div>
+
+<script>
+const endTime = Date.now() + (72 * 60 * 60 * 1000);
+
+function updateCountdown(){
+  const now = Date.now();
+  const diff = endTime - now;
+
+  if(diff <= 0){
+    document.getElementById("countdown").textContent = "REVIEW WINDOW CLOSED";
+    return;
+  }
+
+  const hours = Math.floor(diff / (1000 * 60 * 60));
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("countdown").textContent =
+    `${hours}h ${minutes}m ${seconds}s`;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+
+</body>
+</html>
